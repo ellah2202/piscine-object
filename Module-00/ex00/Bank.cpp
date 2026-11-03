@@ -97,7 +97,7 @@ bool Bank::giveLoan(int id, int amount)
 				std::cout << "Transaction declined : limit reached" << std::endl;
 				return (false);
 			}
-			(*it)->setValue(credit);
+			(*it)->setValue((*it)->getValue() + credit);
 			(*it)->setDebtValue(amount);
 			liquidity -= amount;
 			return (true);
