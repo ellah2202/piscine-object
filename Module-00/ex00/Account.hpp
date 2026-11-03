@@ -15,7 +15,7 @@ private:
 	static int      accountCounter;
 
 	Account(const Account& other);
-	Account& operator=(const Account& other);
+	Account& operator = (const Account& other);
 
 public:
 	Account(void);
