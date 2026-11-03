@@ -49,7 +49,7 @@ bool Bank::deposit(int id, int amount)
 	if (amount <= 0)
 		return (false);
 
-	int fee = amount * 5 / 100;
+	int fee = amount * 0.05;
 	int credit = amount - fee;
 
 	for (std::vector<Account*>::iterator it = clientAccounts.begin();
@@ -57,8 +57,8 @@ bool Bank::deposit(int id, int amount)
 	{
 		if ((*it)->getId() == id)
 		{
-			int newValue = (*it)->getValue() + credit;
-			if (newValue < 0)
+			int newValue = 2147483647 - (*it)->getValue();
+			if (newValue == 0 || newValue < amount)
 			{
 				std::cout << "Transaction declined : limit reached"
 				        << std::endl;
@@ -81,7 +81,7 @@ bool Bank::giveLoan(int id, int amount)
 		std::cout << "Transaction declined : Not enough liquidity" << std::endl;
 		return (false);	
 	}
-	int credit = amount - (amount * 5 / 100);
+	int credit = amount - (amount * 0.05);
 	for (std::vector<Account*>::iterator it = clientAccounts.begin();
 	     it != clientAccounts.end(); ++it)
 	{
@@ -92,7 +92,8 @@ bool Bank::giveLoan(int id, int amount)
 				std::cout << "Transaction declined : another loan in progress" << std::endl;
 				return (false);
 			}
-			if ((*it)->getValue() + credit < 0)
+			int newValue = 2147483647 - (*it)->getValue();
+			if (newValue == 0 || newValue < credit)
 			{
 				std::cout << "Transaction declined : limit reached" << std::endl;
 				return (false);

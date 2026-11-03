@@ -43,6 +43,7 @@ int main()
 
 			report("deposit(c, INT_MAX)", rich.deposit(c, 2147483647));
 			report("deposit(c, INT_MAX) encore", rich.deposit(c, 2147483647));
+			std::cout << "  solde : " << rich.getAccount(c)->getValue() << std::endl;
 			std::cout << "  solde inchange : " << rich.getAccount(c)->getValue() << std::endl;
 		}
 
