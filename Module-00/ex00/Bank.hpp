@@ -1,25 +1,36 @@
-#include <iostream>
-#include <vector>
+#ifndef BANK_HPP
+# define BANK_HPP
+
+# include <vector>
+# include <iosfwd>
+
+class Account;
 
 class Bank
 {
-
 private:
-	int liquidity;
-	std::vector<Account *> clientAccounts;
+	int                 liquidity;
+	std::vector<Account*> clientAccounts;
 
-	Bank() :
-		liquidity(0)
-	{
-        
-	}
+	Bank(const Bank& other);
+	Bank& operator=(const Bank& other);
+
+public:
+	Bank(void);
+	Bank(int initialLiquidity);
+	~Bank(void);
+
+	int                 createAccount(void);
+	bool                deleteAccount(int id);
+	bool                deposit(int id, int amount);
+	bool				cashOut(int id, int amount);
+	bool                giveLoan(int id, int amount);
+	bool				repayLoan(int id, int amount);
+	int                 getLiquidity(void) const;
+	const Account*      getAccount(int id) const;
+	void                print(std::ostream& p_os) const;
 };
 
-std::ostream& operator << (std::ostream& p_os, const Bank& p_bank)
-{
-    p_os << "Bank informations : " << std::endl;
-    p_os << "Liquidity : " << p_bank.liquidity << std::endl;
-    for (auto &clientAccount : p_bank.clientAccounts)
-    p_os << *clientAccount << std::endl;
-    return (p_os);
-}
+std::ostream& operator<<(std::ostream& p_os, const Bank& p_bank);
+
+#endif

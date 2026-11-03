@@ -1,8 +1,8 @@
 FILE = main.cpp \
 	Account.cpp \
-	Bank.cpp 
+	Bank.cpp
 
-OBJ = $(FILE:.cpp=.o) 
+OBJ = $(FILE:.cpp=.o)
 
 CXX = c++
 
@@ -16,8 +16,8 @@ $(NAME): $(OBJ)
 	@$(CXX) $(CXXFLAGS) -o $(NAME) $(OBJ)
 	@echo "ok compilation"
 
-$(OBJ): $(FILE)
-	@$(CXX) $(CXXFLAGS) -c $(FILE)
+%.o: %.cpp
+	@$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
 	@rm -f *.o
