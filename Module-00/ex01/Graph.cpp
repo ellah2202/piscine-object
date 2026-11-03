@@ -21,7 +21,7 @@ Graph::~Graph()
 {
 }
 
-void Graph::read(std::ostream& os)
+void Graph::read(std::ostream& os) const
 {
     (void)os;
 }

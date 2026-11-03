@@ -1,4 +1,6 @@
-FILE = main.cpp 
+FILE = main.cpp \
+	Graph.cpp \
+	Vector2.cpp
 
 OBJ = $(FILE:.cpp=.o) 
 

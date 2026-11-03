@@ -21,7 +21,7 @@ Vector2::~Vector2()
 {
 }
 
-void Vector2::read(std::ostream& os)
+void Vector2::read(std::ostream& os) const
 {
     (void)os;
 }

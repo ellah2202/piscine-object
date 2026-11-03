@@ -11,7 +11,7 @@ public:
     Vector2& operator=(const Vector2& other);
     ~Vector2();
 
-    void read(std::ostream& os);
+    void read(std::ostream& os) const;
 };
 
-std::istream& operator>>(std::ostream& os,const Vector2& p_vector);
+std::ostream& operator>>(std::ostream& os,const Vector2& p_vector);

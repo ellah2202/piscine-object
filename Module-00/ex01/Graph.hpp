@@ -3,7 +3,6 @@
 class Graph
 {
 private:
-    int numVertices;
 
 public:
     Graph();
@@ -11,7 +10,7 @@ public:
     Graph& operator=(const Graph& other);
     ~Graph();
 
-    void read(std::ostream& os);
+    void read(std::ostream& os) const;
 };
 
-std::ostream& operator>>(std::ostream& os, const Graph& obj);
+std::ostream& operator>>(std::ostream& os, const Graph& p_graph);
