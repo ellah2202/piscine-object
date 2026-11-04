@@ -1,5 +1,6 @@
 #include "Graph.hpp"
 #define INT_MAX 2147483647
+#define SIZE_MAX 5
 
 Graph::Graph() :
     size(0.0f, 0.0f)
@@ -9,6 +10,14 @@ Graph::Graph() :
 Graph::Graph(Vector2 v) :
     size(v)
 {
+    if (size.y < 0)
+        size.y = 0;
+    if (size.x > SIZE_MAX)
+        size.x = SIZE_MAX;
+    if (size.x < 0)
+        size.x = 0;
+    if (size.y > SIZE_MAX)
+        size.y = SIZE_MAX;
 }
 
 Graph::Graph(const Graph& other) : 
