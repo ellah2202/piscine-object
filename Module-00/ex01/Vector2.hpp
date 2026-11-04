@@ -1,12 +1,10 @@
 #include <iostream>
 
-class Vector2
+struct Vector2
 {
-private:
     float x;
     float y;
 
-public:
     Vector2(void);
     Vector2(const Vector2& other);
     Vector2& operator=(const Vector2& other);

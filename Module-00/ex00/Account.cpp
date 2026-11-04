@@ -7,7 +7,8 @@ int Account::accountCounter = 0;
 
 Account::Account(void) :
 	id(accountCounter++),
-	value(0)
+	value(0),
+	debtValue(0)
 {
 }
 
@@ -28,31 +29,33 @@ int Account::getValue(void) const
 bool Account::setValue(int amount)
 {
 	if (amount < 0)
-		return ;
+		return (false);
 
 	long sold = value + amount;
 
 	if (amount > INT_MAX || sold > INT_MAX)
 	{
 		std::cout << "Declined transaction: limit reached" << std::endl;
-		return ;
+		return (false);
 	}
 	value = amount;
+	return (true);
 }
 
 bool Account::setDebtValue(int amount)
 {
 	if (amount < 0)
-		return ;
+		return (false);
 
 	long sold = debtValue + amount;
 
 	if (amount > INT_MAX || sold > INT_MAX)
 	{
 		std::cout << "Declined transaction: limit reached" << std::endl;
-		return ;
+		return (false);
 	}
 	debtValue = amount;
+	return (true);
 }
 
 int Account::getDebtValue(void) const
