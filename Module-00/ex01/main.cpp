@@ -20,7 +20,7 @@ static void check(const char *label, bool expectation, bool reality)
 
 int main(void)
 {
-    Graph g(Vector2(7777774, 1000000));
+    Graph g(Vector2(1, 200));
     Graph g2;
     
     check("addPoint (1,1) inside graph", true, g.addPoint(Vector2(1.0f, 1.0f)));

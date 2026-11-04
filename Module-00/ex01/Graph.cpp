@@ -1,6 +1,6 @@
 #include "Graph.hpp"
 #define INT_MAX 2147483647
-#define SIZE_MAX 9
+#define SIZE_MAX 100
 
 Graph::Graph() :
     size(0.0f, 0.0f)
@@ -41,38 +41,49 @@ Graph::~Graph()
 {
 }
 
+static int count_digits(int c)
+{
+    int i=0;
+    if(c <= 0) return 1;
+    while(c){
+        c /= 10;
+        i++;
+    }
+    return i;
+}
+
+static std::string getpad(size_t n, size_t max){
+    std::string s;
+    while(s.size() + count_digits(n) < max)
+        s+=" ";
+    return s;
+}
+
+
 void Graph::print(std::ostream& os) const
 {
-    // os << "Graph size: (" << size.x << ", " << size.y << ")\n";
-    // os << "Points:\n";
-    // for (size_t i = 0; i < points.size(); ++i)
-    // {
-    //     os << "Point " << i + 1 
-    //         << ": (" << points[i].x << ", " 
-    //         << points[i].y << ")\n";
-    // }
+    std::vector<std::string> grid(size.y + 1, std::string(size.x + 1, '.'));
 
-    std::vector<std::vector<char> > grid = createGrid();
+    int mw=size.x > size.y ? size.x : size.y;
+    int space=count_digits(mw);
 
-    placePoints(grid);
-
-    for (size_t i = size.y + 1; i > 0; --i)
-    {
-        size_t y = i - 1;
-
-        os << y << " ";
-
-        for (size_t x = 0; x <= size.x; ++x)
-            os << grid[y][x] << " ";
-
-        os << "\n";
+    os<<space<<'\n';
+    for(size_t i=0; i< points.size();i++){
+        grid[points[i].y][points[i].x]='X';
     }
-    for (size_t x = 0; x <= size.x; ++x)
-    {
-        if (x == 0)
-            os << "  ";
-        os << x << " ";
+
+    for(int y= size.y; y>=0; y--){
+        os<<getpad(y,space) <<y;
+        for(int x=0; x<=size.x ; x++){
+            os<<" "<<getpad(1,space) <<grid[y][x];
+        }
+        os<<"\n";
     }
+    os<<getpad(1,space)<<" ";
+    for(int x=0; x<=size.x ; x++){
+        os<<" "<<getpad(x,space) << x;
+    }
+    os<<"\n";
 }
 
 std::ostream& operator << (std::ostream& os, const Graph& p_graph)
