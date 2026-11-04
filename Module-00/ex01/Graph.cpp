@@ -1,6 +1,6 @@
 #include "Graph.hpp"
 #define INT_MAX 2147483647
-#define SIZE_MAX 5
+#define SIZE_MAX 9
 
 Graph::Graph() :
     size(0.0f, 0.0f)
