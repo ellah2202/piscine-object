@@ -2,6 +2,9 @@
 #include "Account.hpp"
 #include <iostream>
 
+#define INT_MAX 2147483647
+#define FEE 5
+
 Bank::Bank(void) :
 	liquidity(0)
 {
@@ -22,6 +25,21 @@ int Bank::createAccount(void)
 	Account* account = new Account();
 	clientAccounts.push_back(account);
 	return (account->getId());
+}
+
+static int getFee(int amount)
+{
+	double fee = amount * FEE / 100.0;
+	return static_cast<int>(fee);
+}
+
+static bool isOverflow(int a, int b)
+{
+	if (a < 0 || b < 0 || a > INT_MAX || b > INT_MAX)
+		return true;
+	if (a > 0 && b > 0 && a > INT_MAX - b)
+		return true;
+	return false;
 }
 
 bool Bank::deleteAccount(int id)
@@ -49,23 +67,20 @@ bool Bank::deposit(int id, int amount)
 	if (amount <= 0)
 		return (false);
 
-	int fee = amount * 0.05;
-	int credit = amount - fee;
-
 	for (std::vector<Account*>::iterator it = clientAccounts.begin();
 	     it != clientAccounts.end(); ++it)
 	{
 		if ((*it)->getId() == id)
 		{
-			int newValue = 2147483647 - (*it)->getValue();
-			if (newValue == 0 || newValue < amount)
+			if (isOverflow((*it)->getValue(), (amount - getFee(amount))) 
+				|| isOverflow(liquidity, getFee(amount)) )
 			{
 				std::cout << "Transaction declined : limit reached"
 				        << std::endl;
 				return (false);
 			}
-			(*it)->setValue(newValue);
-			liquidity += fee;
+			(*it)->setValue((*it)->getValue() + (amount - getFee(amount)));
+			liquidity += getFee(amount);
 			return (true);
 		}
 	}
@@ -74,14 +89,8 @@ bool Bank::deposit(int id, int amount)
 
 bool Bank::giveLoan(int id, int amount)
 {
-	if (amount <= 0)
+	if (amount <= 0 || amount > INT_MAX || liquidity < amount)
 		return (false);
-	if (liquidity < amount)
-	{
-		std::cout << "Transaction declined : Not enough liquidity" << std::endl;
-		return (false);	
-	}
-	int credit = amount - (amount * 0.05);
 	for (std::vector<Account*>::iterator it = clientAccounts.begin();
 	     it != clientAccounts.end(); ++it)
 	{
@@ -92,15 +101,15 @@ bool Bank::giveLoan(int id, int amount)
 				std::cout << "Transaction declined : another loan in progress" << std::endl;
 				return (false);
 			}
-			int newValue = 2147483647 - (*it)->getValue();
-			if (newValue == 0 || newValue < credit)
+			if (isOverflow(amount - getFee(amount), (*it)->getValue()) || isOverflow(getFee(amount), liquidity))
 			{
 				std::cout << "Transaction declined : limit reached" << std::endl;
 				return (false);
 			}
-			(*it)->setValue((*it)->getValue() + credit);
+			(*it)->setValue((*it)->getValue() + (amount - getFee(amount)));
 			(*it)->setDebtValue(amount);
 			liquidity -= amount;
+			liquidity += getFee(amount);
 			return (true);
 		}
 	}
@@ -116,16 +125,9 @@ bool Bank::repayLoan(int id, int amount)
 	{
 		if ((*it)->getId() == id)
 		{
-			if ((*it)->getValue() < amount)
+			if ((*it)->getValue() < amount || (*it)->getDebtValue() < amount || isOverflow(liquidity, amount))
 			{
-				std::cout << "Transaction declined : Not enough funds"
-				          << std::endl;
-				return (false);
-			}
-			if ((*it)->getDebtValue() - amount < 0)
-			{
-				std::cout << "Transaction declined : Repayment amount exceeds debt"
-				          << std::endl;
+				std::cout << "Transaction declined" << std::endl;
 				return (false);
 			}
 			(*it)->setValue((*it)->getValue() - amount);
@@ -192,7 +194,6 @@ bool Bank::cashOut(int id, int amount)
 				return (false);
 			}
 			(*it)->setValue((*it)->getValue() - amount);
-			liquidity -= amount;
 			return (true);
 		}
 	}

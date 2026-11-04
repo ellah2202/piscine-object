@@ -23,9 +23,9 @@ public:
 
 	int             getId(void) const;
 	int             getValue(void) const;
-	void            setValue(int amount);
 	int			 	getDebtValue(void) const;
-	void 		  	setDebtValue(int amount);
+	bool            setValue(int amount);
+	bool 		  	setDebtValue(int amount);
 };
 
 std::ostream& operator<<(std::ostream& p_os, const Account& p_account);

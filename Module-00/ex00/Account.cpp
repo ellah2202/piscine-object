@@ -1,6 +1,8 @@
 #include "Account.hpp"
 #include <ostream>
 
+#define INT_MAX 2147483647
+
 int Account::accountCounter = 0;
 
 Account::Account(void) :
@@ -23,14 +25,14 @@ int Account::getValue(void) const
 	return (value);
 }
 
-void Account::setValue(int amount)
+bool Account::setValue(int amount)
 {
-	long sold = value + amount;
-
 	if (amount < 0)
 		return ;
 
-	if (amount > 2147483647 || sold > 2147483647)
+	long sold = value + amount;
+
+	if (amount > INT_MAX || sold > INT_MAX)
 	{
 		std::cout << "Declined transaction: limit reached" << std::endl;
 		return ;
@@ -38,8 +40,18 @@ void Account::setValue(int amount)
 	value = amount;
 }
 
-void Account::setDebtValue(int amount)
+bool Account::setDebtValue(int amount)
 {
+	if (amount < 0)
+		return ;
+
+	long sold = debtValue + amount;
+
+	if (amount > INT_MAX || sold > INT_MAX)
+	{
+		std::cout << "Declined transaction: limit reached" << std::endl;
+		return ;
+	}
 	debtValue = amount;
 }
 
@@ -50,6 +62,7 @@ int Account::getDebtValue(void) const
 
 std::ostream& operator<<(std::ostream& p_os, const Account& p_account)
 {
-	p_os << "[" << p_account.getId() << "] - [" << p_account.getValue() << "]\n";
+	p_os << "[" << p_account.getId() << "] - ";
+	p_os << "value : " << p_account.getValue() << " - debt : " << p_account.getDebtValue() << "\n";
 	return (p_os);
 }
