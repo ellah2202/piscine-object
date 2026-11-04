@@ -12,6 +12,31 @@ Account::Account(void) :
 {
 }
 
+Account::Account(int id, int value, int debtValue) :
+	id(id),
+	value(value),
+	debtValue(debtValue)
+{
+}
+
+Account::Account(const Account& other) :
+	id(other.id),
+	value(other.value),
+	debtValue(other.debtValue)
+{
+	*this = other;
+}
+
+Account& Account::operator = (const Account& other)
+{
+	if (this != &other)
+	{
+		value = other.value;
+		debtValue = other.debtValue;
+	}
+	return (*this);
+}
+
 Account::~Account(void)
 {
 }
@@ -24,38 +49,6 @@ int Account::getId(void) const
 int Account::getValue(void) const
 {
 	return (value);
-}
-
-bool Account::setValue(int amount)
-{
-	if (amount < 0)
-		return (false);
-
-	long sold = value + amount;
-
-	if (amount > INT_MAX || sold > INT_MAX)
-	{
-		std::cout << "Declined transaction: limit reached" << std::endl;
-		return (false);
-	}
-	value = amount;
-	return (true);
-}
-
-bool Account::setDebtValue(int amount)
-{
-	if (amount < 0)
-		return (false);
-
-	long sold = debtValue + amount;
-
-	if (amount > INT_MAX || sold > INT_MAX)
-	{
-		std::cout << "Declined transaction: limit reached" << std::endl;
-		return (false);
-	}
-	debtValue = amount;
-	return (true);
 }
 
 int Account::getDebtValue(void) const

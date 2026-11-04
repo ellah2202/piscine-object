@@ -39,18 +39,12 @@ int main()
 		}
 		{
 			Account a;
-			// setValue with positive amount (sets value to amount)
-			check("setValue(100) returns true", true, a.setValue(100));
 			check("account value after setValue(100)", true, a.getValue() == 100);
-			// setValue with negative amount -> declined
-			check("setValue(-50) returns false", true, a.setValue(-50) == false);
 			check("value unchanged after negative setValue", true, a.getValue() == 100);
 		}
 		{
 			Account a;
-			check("setDebtValue(200) returns true", true, a.setDebtValue(200));
 			check("debt after setDebtValue(200)", true, a.getDebtValue() == 200);
-			check("setDebtValue(-30) returns false", true, a.setDebtValue(-30) == false);
 			check("debt unchanged after negative setDebtValue", true, a.getDebtValue() == 200);
 		}
 		{

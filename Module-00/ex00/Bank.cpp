@@ -79,7 +79,7 @@ bool Bank::deposit(int id, int amount)
 				        << std::endl;
 				return (false);
 			}
-			(*it)->setValue((*it)->getValue() + (amount - getFee(amount)));
+			**it = Account((*it)->getId(), (*it)->getValue() + (amount - getFee(amount)), (*it)->getDebtValue());
 			liquidity += getFee(amount);
 			return (true);
 		}
@@ -106,8 +106,7 @@ bool Bank::giveLoan(int id, int amount)
 				std::cout << "Transaction declined : limit reached" << std::endl;
 				return (false);
 			}
-			(*it)->setValue((*it)->getValue() + (amount - getFee(amount)));
-			(*it)->setDebtValue(amount);
+			**it = Account((*it)->getId(), (*it)->getValue() + (amount - getFee(amount)), amount);
 			liquidity -= amount;
 			liquidity += getFee(amount);
 			return (true);
@@ -130,8 +129,7 @@ bool Bank::repayLoan(int id, int amount)
 				std::cout << "Transaction declined" << std::endl;
 				return (false);
 			}
-			(*it)->setValue((*it)->getValue() - amount);
-			(*it)->setDebtValue((*it)->getDebtValue() - amount);
+			**it = Account((*it)->getId(), (*it)->getValue() - amount, (*it)->getDebtValue() - amount);
 			liquidity += amount;
 			return (true);
 		}
@@ -144,15 +142,15 @@ int Bank::getLiquidity(void) const
 	return (liquidity);
 }
 
-const Account* Bank::getAccount(int id) const
+const Account &Bank::getAccount(int id) const
 {
 	for (std::vector<Account*>::const_iterator it = clientAccounts.begin();
 	     it != clientAccounts.end(); ++it)
 	{
 		if ((*it)->getId() == id)
-			return (*it);
+			return (**it);
 	}
-	return (0);
+	throw std::runtime_error("Account not found");
 }
 
 void Bank::print(std::ostream& p_os) const
@@ -193,7 +191,7 @@ bool Bank::cashOut(int id, int amount)
 				          << std::endl;
 				return (false);
 			}
-			(*it)->setValue((*it)->getValue() - amount);
+			**it = Account((*it)->getId(), (*it)->getValue() - amount, (*it)->getDebtValue());
 			return (true);
 		}
 	}

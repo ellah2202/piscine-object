@@ -14,18 +14,17 @@ private:
 	int			 	debtValue;
 	static int      accountCounter;
 
-	Account(const Account& other);
-	Account& operator = (const Account& other);
-
+	
 public:
 	Account(void);
+	Account(int id, int value, int debtValue);
+	Account(const Account& other);
+	Account& operator = (const Account& other);
 	~Account(void);
 
 	int             getId(void) const;
 	int             getValue(void) const;
 	int			 	getDebtValue(void) const;
-	bool            setValue(int amount);
-	bool 		  	setDebtValue(int amount);
 };
 
 std::ostream& operator<<(std::ostream& p_os, const Account& p_account);

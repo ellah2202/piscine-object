@@ -27,7 +27,7 @@ public:
 	bool                giveLoan(int id, int amount);
 	bool				repayLoan(int id, int amount);
 	int                 getLiquidity(void) const;
-	const Account*      getAccount(int id) const;
+	const Account		&getAccount(int id) const;
 	void                print(std::ostream& p_os) const;
 };
 
