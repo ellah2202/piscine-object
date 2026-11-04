@@ -8,7 +8,7 @@ CXX = c++
 
 CXXFLAGS = -std=c++98 -Wall -Wextra -Werror
 
-NAME = a.out
+NAME = graph
 
 all: $(NAME)
 
