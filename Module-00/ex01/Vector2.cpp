@@ -1,10 +1,17 @@
 #include "Vector2.hpp"
 
-Vector2::Vector2()
+Vector2::Vector2() : 
+x(0.0f), y(0.0f)
 {
 }
 
-Vector2::Vector2(const Vector2& other)
+Vector2::Vector2(float x, float y) :
+    x(x), y(y)
+{
+}
+
+Vector2::Vector2(const Vector2& other) :
+    x(other.x), y(other.y)
 {
     (void)other;
 }
@@ -13,21 +20,12 @@ Vector2& Vector2::operator=(const Vector2& other)
 {
     if (this != &other)
     {
+        x = other.x;
+        y = other.y;
     }
     return *this;
 }
 
 Vector2::~Vector2()
 {
-}
-
-void Vector2::read(std::ostream& os) const
-{
-    (void)os;
-}
-
-std::ostream& operator>>(std::ostream& os,const Vector2& p_vector)
-{
-    p_vector.read(os);
-    return os;
 }

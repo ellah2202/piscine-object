@@ -2,7 +2,7 @@
 # define BANK_HPP
 
 # include <vector>
-# include <iosfwd>
+# include <iostream>
 
 class Account;
 
