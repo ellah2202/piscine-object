@@ -4,6 +4,11 @@
 
 #define INT_MAX 2147483647
 #define FEE 5
+#define ERR_NOT_ENOUGH_FUND "\n 🏦 Transaction declined: Not enough funds\n\n"
+#define ERR_ANOTHER_LOAN "\n 🏦 Transaction declined : another loan in progress\n\n"
+#define ERR_LIMIT_REACHED "\n 🏦 Transaction declined : limit reached\n\n"
+#define ERR_TRANSACTION_DECLINED "\n 🏦 Transaction declined\n\n"
+#define ERR_ACCOUNT_NOT_FOUND "\n 🏦 Account not found\n\n"
 
 Bank::Bank(void) :
 	liquidity(0)
@@ -36,10 +41,10 @@ static int getFee(int amount)
 static bool isOverflow(int a, int b)
 {
 	if (a < 0 || b < 0 || a > INT_MAX || b > INT_MAX)
-		return true;
+		return (true);
 	if (a > 0 && b > 0 && a > INT_MAX - b)
-		return true;
-	return false;
+		return (true);
+	return (false);
 }
 
 bool Bank::deleteAccount(int id)
@@ -51,7 +56,7 @@ bool Bank::deleteAccount(int id)
 		{
 			if ((*it)->getDebtValue() > 0)
 			{
-				std::cout << "Transaction declined : another loan in progress" << std::endl;
+				std::cout << ERR_ANOTHER_LOAN;
 				return (false);
 			}
 			delete *it;
@@ -75,8 +80,7 @@ bool Bank::deposit(int id, int amount)
 			if (isOverflow((*it)->getValue(), (amount - getFee(amount))) 
 				|| isOverflow(liquidity, getFee(amount)) )
 			{
-				std::cout << "Transaction declined : limit reached"
-				        << std::endl;
+				std::cout << ERR_LIMIT_REACHED;
 				return (false);
 			}
 			**it = Account((*it)->getId(), (*it)->getValue() + (amount - getFee(amount)), (*it)->getDebtValue());
@@ -98,12 +102,12 @@ bool Bank::giveLoan(int id, int amount)
 		{
 			if ((*it)->getDebtValue() > 0)
 			{
-				std::cout << "Transaction declined : another loan in progress" << std::endl;
+				std::cout << ERR_ANOTHER_LOAN;
 				return (false);
 			}
 			if (isOverflow(amount - getFee(amount), (*it)->getValue()) || isOverflow(getFee(amount), liquidity))
 			{
-				std::cout << "Transaction declined : limit reached" << std::endl;
+				std::cout << ERR_LIMIT_REACHED;
 				return (false);
 			}
 			**it = Account((*it)->getId(), (*it)->getValue() + (amount - getFee(amount)), amount);
@@ -126,7 +130,7 @@ bool Bank::repayLoan(int id, int amount)
 		{
 			if ((*it)->getValue() < amount || (*it)->getDebtValue() < amount || isOverflow(liquidity, amount))
 			{
-				std::cout << "Transaction declined" << std::endl;
+				std::cout << ERR_TRANSACTION_DECLINED;
 				return (false);
 			}
 			**it = Account((*it)->getId(), (*it)->getValue() - amount, (*it)->getDebtValue() - amount);
@@ -150,7 +154,7 @@ const Account &Bank::getAccount(int id) const
 		if ((*it)->getId() == id)
 			return (**it);
 	}
-	throw std::runtime_error("Account not found");
+	throw std::runtime_error(ERR_ACCOUNT_NOT_FOUND);
 }
 
 void Bank::print(std::ostream& p_os) const
@@ -187,8 +191,7 @@ bool Bank::cashOut(int id, int amount)
 		{
 			if ((*it)->getValue() < amount)
 			{
-				std::cout << "Transaction declined: Not enough funds"
-				          << std::endl;
+				std::cout << ERR_NOT_ENOUGH_FUND;
 				return (false);
 			}
 			**it = Account((*it)->getId(), (*it)->getValue() - amount, (*it)->getDebtValue());
