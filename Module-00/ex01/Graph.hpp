@@ -17,12 +17,8 @@ public:
 
     const Vector2 &getSize(void) const;
     const std::vector<Vector2> &getPoints(void) const;
-
     bool addPoint(const Vector2 &vect);
-
     void print(std::ostream& os) const;
-    std::vector<std::vector<char> > createGrid(void) const;
-    void placePoints(std::vector<std::vector<char> > &grid) const;
 
 };
 
