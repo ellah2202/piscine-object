@@ -81,7 +81,7 @@ void Graph::print(std::ostream& os) const
     }
     os<<getpad(1,space)<<" ";
     for(int x=0; x<=size.x ; x++){
-        os<<" "<<getpad(x,space) << x;
+        os<<" "<< getpad(x,space) << x;
     }
     os<<"\n";
 }
