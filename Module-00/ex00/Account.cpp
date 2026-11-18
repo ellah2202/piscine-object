@@ -2,7 +2,6 @@
 #include <ostream>
 
 #define INT_MAX 2147483647
-
 int Account::accountCounter = 0;
 
 Account::Account(void) :

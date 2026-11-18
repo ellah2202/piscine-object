@@ -9,8 +9,8 @@ class Account;
 class Bank
 {
 private:
-	int                 liquidity;
-	std::vector<Account*> clientAccounts;
+	int                 	liquidity;
+	std::vector<Account*>	clientAccounts;
 
 	Bank(const Bank& other);
 	Bank& operator=(const Bank& other);

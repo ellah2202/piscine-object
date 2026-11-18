@@ -27,6 +27,6 @@ public:
 	int			 	getDebtValue(void) const;
 };
 
-std::ostream& operator<<(std::ostream& p_os, const Account& p_account);
+std::ostream& operator << (std::ostream& p_os, const Account& p_account);
 
 #endif
